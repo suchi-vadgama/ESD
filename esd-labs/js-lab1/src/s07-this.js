@@ -8,15 +8,18 @@
 // class field. Pick one and be able to explain why it works.
 export class PlannerList {
   constructor(owner) {
-    this.owner = owner;
-    this.ids = [];
-  }
+        this.owner = owner;
+        this.ids = [];
 
-  add(id) {
-    this.ids.push(id);
-  }
+        // Permanently bind add() to this PlannerList instance.
+        this.add = this.add.bind(this);
+    }
 
-  describe() {
-    return `${this.owner} has ${this.ids.length} course(s) planned`;
-  }
+    add(id) {
+        this.ids.push(id);
+    }
+
+    describe() {
+        return `${this.owner} has ${this.ids.length} course(s) planned`;
+    }
 }
