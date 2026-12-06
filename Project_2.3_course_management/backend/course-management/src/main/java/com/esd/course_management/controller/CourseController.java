@@ -3,6 +3,7 @@ package com.esd.course_management.controller;
 
 import com.esd.course_management.entity.Course;
 import com.esd.course_management.service.CourseService;
+import com.esd.course_management.dto.CoursePatchRequest;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -69,7 +70,7 @@ public class CourseController {
     @PatchMapping("/{id}")
     public ResponseEntity<Course> patchCourse(
             @PathVariable Long id,
-            @RequestBody Course updates) {
+            @Valid @RequestBody CoursePatchRequest updates) {
 
         return ResponseEntity.ok(
                 courseService.patchCourse(id, updates)

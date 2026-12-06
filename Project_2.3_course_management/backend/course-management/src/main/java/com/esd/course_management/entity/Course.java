@@ -20,12 +20,14 @@ public class Course {
     private String courseCode;
 
     @Column(name = "name")
+    @NotBlank(message = "Course name is required")
     private String name;
 
     @Column(name = "description")
     private String description;
 
     @Column(name = "year")
+    @Positive(message = "Year must be a positive integer")
     private Integer year;
 
     @Column(name = "term")
@@ -35,9 +37,11 @@ public class Course {
     private String faculty;
 
     @Column(name = "credits")
+    @Positive (message = "Credits must be greater than 0")
     private Integer credits;
 
     @Column(name = "capacity")
+    @Positive(message = "Capacity must be a positive integer")
     private Integer capacity;
 
     // Default constructor required by JPA

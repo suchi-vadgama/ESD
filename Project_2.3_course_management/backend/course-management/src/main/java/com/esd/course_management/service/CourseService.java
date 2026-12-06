@@ -6,6 +6,7 @@ import com.esd.course_management.repository.CourseRepository;
 import com.esd.course_management.repository.CoursePrerequisiteRepository;
 import com.esd.course_management.exception.CourseNotFoundException;
 import com.esd.course_management.exception.DuplicateCourseCodeException;
+import com.esd.course_management.dto.CoursePatchRequest;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -94,12 +95,12 @@ public class CourseService {
 
 
     // Partially update an existing course
+        
     @Transactional
-    public Course patchCourse(Long courseId, Course updates) {
+    public Course patchCourse(Long courseId, CoursePatchRequest updates) {
 
         Course existingCourse = getCourseById(courseId);
 
-        // Update course code only if supplied
         if (updates.getCourseCode() != null) {
 
             boolean codeBelongsToAnotherCourse =
@@ -109,13 +110,14 @@ public class CourseService {
                             .isPresent();
 
             if (codeBelongsToAnotherCourse) {
-                throw new RuntimeException("Course code already exists");
+                throw new DuplicateCourseCodeException(
+                        "Course code already exists"
+                );
             }
 
             existingCourse.setCourseCode(updates.getCourseCode());
         }
 
-        // Update only fields that are not null
         if (updates.getName() != null) {
             existingCourse.setName(updates.getName());
         }
