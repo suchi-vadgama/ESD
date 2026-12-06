@@ -4,6 +4,8 @@ package com.esd.course_management.service;
 import com.esd.course_management.entity.Course;
 import com.esd.course_management.repository.CourseRepository;
 import com.esd.course_management.repository.CoursePrerequisiteRepository;
+import com.esd.course_management.exception.CourseNotFoundException;
+import com.esd.course_management.exception.DuplicateCourseCodeException;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,7 +35,7 @@ public class CourseService {
     public Course getCourseById(Long courseId) {
         return courseRepository.findById(courseId)
                 .orElseThrow(() ->
-                        new RuntimeException("Course not found with ID: " + courseId));
+                        new CourseNotFoundException("Course not found with ID: " + courseId));
     }
 
     // Create a new course
@@ -41,7 +43,7 @@ public class CourseService {
     public Course createCourse(Course course) {
 
         if (courseRepository.existsByCourseCode(course.getCourseCode())) {
-            throw new RuntimeException("Course code already exists");
+            throw new DuplicateCourseCodeException("Course code already exists");
         }
 
         return courseRepository.save(course);
@@ -89,4 +91,60 @@ public class CourseService {
         // Finally, delete the course
         courseRepository.delete(course);
     }
+
+
+    // Partially update an existing course
+    @Transactional
+    public Course patchCourse(Long courseId, Course updates) {
+
+        Course existingCourse = getCourseById(courseId);
+
+        // Update course code only if supplied
+        if (updates.getCourseCode() != null) {
+
+            boolean codeBelongsToAnotherCourse =
+                    courseRepository.findByCourseCode(updates.getCourseCode())
+                            .filter(course ->
+                                    !course.getCourseId().equals(courseId))
+                            .isPresent();
+
+            if (codeBelongsToAnotherCourse) {
+                throw new RuntimeException("Course code already exists");
+            }
+
+            existingCourse.setCourseCode(updates.getCourseCode());
+        }
+
+        // Update only fields that are not null
+        if (updates.getName() != null) {
+            existingCourse.setName(updates.getName());
+        }
+
+        if (updates.getDescription() != null) {
+            existingCourse.setDescription(updates.getDescription());
+        }
+
+        if (updates.getYear() != null) {
+            existingCourse.setYear(updates.getYear());
+        }
+
+        if (updates.getTerm() != null) {
+            existingCourse.setTerm(updates.getTerm());
+        }
+
+        if (updates.getFaculty() != null) {
+            existingCourse.setFaculty(updates.getFaculty());
+        }
+
+        if (updates.getCredits() != null) {
+            existingCourse.setCredits(updates.getCredits());
+        }
+
+        if (updates.getCapacity() != null) {
+            existingCourse.setCapacity(updates.getCapacity());
+        }
+
+        return courseRepository.save(existingCourse);
+    }
+
 }

@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+
 import java.util.List;
 
 @RestController
@@ -35,7 +37,7 @@ public class CourseController {
     // POST: Create a new course
     @PostMapping
     public ResponseEntity<Course> createCourse(
-            @RequestBody Course course) {
+           @Valid @RequestBody Course course) {
 
         Course savedCourse = courseService.createCourse(course);
 
@@ -46,7 +48,7 @@ public class CourseController {
     @PutMapping("/{id}")
     public ResponseEntity<Course> updateCourse(
             @PathVariable Long id,
-            @RequestBody Course course) {
+            @Valid @RequestBody Course course) {
 
         return ResponseEntity.ok(
                 courseService.updateCourse(id, course)
@@ -61,4 +63,17 @@ public class CourseController {
 
         return ResponseEntity.noContent().build();
     }
+
+
+    // PATCH: Partially update an existing course
+    @PatchMapping("/{id}")
+    public ResponseEntity<Course> patchCourse(
+            @PathVariable Long id,
+            @RequestBody Course updates) {
+
+        return ResponseEntity.ok(
+                courseService.patchCourse(id, updates)
+        );
+    }
+
 }

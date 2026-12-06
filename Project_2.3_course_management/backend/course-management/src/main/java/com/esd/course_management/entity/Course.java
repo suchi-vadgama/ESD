@@ -1,6 +1,9 @@
 
 package com.esd.course_management.entity;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -12,6 +15,7 @@ public class Course {
     @Column(name = "course_id")
     private Long courseId;
 
+    @NotBlank(message = "Course code is required")
     @Column(name = "course_code", unique = true, nullable = false)
     private String courseCode;
 
