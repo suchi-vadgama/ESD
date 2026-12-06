@@ -14,4 +14,8 @@ public interface CoursePrerequisiteRepository
     List<CoursePrerequisite> findByCourse_CourseId(Long courseId);
 
     List<CoursePrerequisite> findByPrerequisiteCourse_CourseId(Long prerequisiteId);
+
+    void deleteByCourse_CourseId(Long courseId);
+
+    void deleteByPrerequisiteCourse_CourseId(Long prerequisiteId);
 }
