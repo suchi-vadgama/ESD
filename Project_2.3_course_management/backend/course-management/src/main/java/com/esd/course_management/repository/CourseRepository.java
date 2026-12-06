@@ -5,13 +5,12 @@ import com.esd.course_management.entity.Course;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
-public interface CourseRepository
-        extends JpaRepository<Course, Long> {
+public interface CourseRepository extends JpaRepository<Course, Long> {
 
-    // Find a course using its unique course code
-    Course findByCourseCode(String courseCode);
+    Optional<Course> findByCourseCode(String courseCode);
 
-    // Check whether a course code already exists
     boolean existsByCourseCode(String courseCode);
 }
