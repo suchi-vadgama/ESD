@@ -276,22 +276,6 @@ The application implements:
 
 Frontend role-based controls improve the user experience, while the backend remains responsible for enforcing access permissions.
 
-## Demonstration Video
-
-A demonstration video covering the following features will be added:
-
-- Application overview.
-- Google OAuth login.
-- Admin dashboard.
-- Normal User dashboard.
-- Course creation.
-- Course updating.
-- Course deletion.
-- Search and filtering.
-- Role-Based Access Control.
-
-**Video:** Coming soon.
-
 ## Screenshots
 
 Application screenshots will be added here.
