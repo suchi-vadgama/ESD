@@ -7,6 +7,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableWebSecurity
@@ -23,6 +26,10 @@ public class SecurityConfig {
             throws Exception {
 
         http
+            .csrf(csrf -> csrf
+                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+            )
             .authorizeHttpRequests(auth -> auth
 
                 // Public pages
@@ -56,13 +63,16 @@ public class SecurityConfig {
             )
 
             .oauth2Login(oauth -> oauth
+                .defaultSuccessUrl("http://localhost:5173/", true)
                 .userInfoEndpoint(userInfo -> userInfo
                     .oidcUserService(googleOidcUserService::loadUser)
                 )
             )
 
             .logout(logout -> logout
-                .logoutSuccessUrl("/")
+                .logoutSuccessHandler((request, response, authentication) ->
+                    response.setStatus(HttpServletResponse.SC_OK)
+                )
                 .permitAll()
             );
 
